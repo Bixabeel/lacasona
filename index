@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">de
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>La Casona | Camping & Hostel en Playas del Coco, Guanacaste</title>
+  <meta name="description" content="Camping y hostel en el corazón del Golfo de Papagayo. A 500m de la playa, con todas las comodidades. Reserva tu experiencia en Playas del Coco.">
+  <meta name="keywords" content="camping playas del coco, hostel guanacaste, alojamiento económico costa rica, buceo coco, catamarán atardecer, actividades guanacaste">
+  <meta name="author" content="La Casona">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.lacasonacr.com/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- RESET Y VARIABLES ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4efe7;
+      color: #1e2b22;
+      line-height: 1.6;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { text-decoration: none; color: inherit; transition: all 0.2s ease; }
+    .container {
+      width: 90%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 0;
+    }
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      border-left: 6px solid #c49a6c;
+      padding-left: 1.2rem;
+      color: #1a3b2e;
+    }
+    :root {
+      --azul-oceano: #1a5f7a;
+      --turquesa: #57c5b6;
+      --arena: #d4a574;
+      --coral: #e07a5f;
+      --verde-tropical: #81b29a;
+      --fondo-claro: #f4efe7;
+      --blanco: #ffffff;
+    }
+    /* BOTONES MEJORADOS */
+    .btn {
+      display: inline-block;
+      background-color: var(--coral);
+      color: white;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      border: 2px solid transparent;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+    .btn-wa { background-color: #25D366; }
+    .btn-outline { background: transparent; border: 2px solid var(--azul-oceano); color: var(--azul-oceano); }
+    .btn:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.15); }
+    /* HEADER */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(26, 95, 122, 0.96);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      padding: 0.8rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #f0e6d8;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      margin-left: 2rem;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: border 0.2s;
+    }
+    .nav-links a:hover { border-bottom-color: var(--arena); }
+    /* HERO MEJORADO */
+    .hero {
+      height: 100vh;
+      min-height: 700px;
+      background: linear-gradient(135deg, rgba(0,40,60,0.65), rgba(20,80,100,0.5)), 
+                  url('https://i.ibb.co/rRMbHX4y/elcoco.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      color: white;
+      margin-top: 60px;
+      position: relative;
+    }
+    .hero-content {
+      width: 90%;
+      max-width: 1000px;
+      margin: 0 auto;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(2px);
+      padding: 2rem;
+      border-radius: 48px;
+    }
+    .hero h1 { font-size: clamp(2.8rem, 9vw, 5rem); line-height: 1.1; text-shadow: 2px 2px 12px rgba(0,0,0,0.6); }
+    .hero .sub { font-size: 1.2rem; margin: 1.2rem 0 1.8rem; font-weight: 400; text-shadow: 1px 1px 4px black; }
+    .hero-micro {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+      justify-content: flex-start;
+    }
+    .hero-micro span {
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(4px);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    /* TARJETAS */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .card {
+      background: white;
+      border-radius: 28px 12px 28px 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,40,60,0.08);
+      transition: all 0.35s ease;
+    }
+    .card:hover { transform: translateY(-8px) scale(1.01); box-shadow: 0 25px 40px rgba(0,60,80,0.2); }
+    .card-img { height: 220px; background-size: cover; background-position: center; transition: transform 0.4s ease; }
+    .card:hover .card-img { transform: scale(1.02); }
+    .card-content { padding: 1.8rem 1.5rem; }
+    .card h3 { font-size: 1.8rem; color: var(--azul-oceano); margin-bottom: 0.5rem; }
+    .card-tagline { font-style: italic; color: var(--coral); margin-bottom: 1rem; font-weight: 500; }
+    .card-bullets { list-style: none; margin: 1rem 0; }
+    .card-bullets li { margin: 0.5rem 0; display: flex; align-items: center; gap: 0.7rem; }
+    .card-bullets i { color: var(--turquesa); width: 22px; font-size: 1.1rem; }
+    .btn-small {
+      background: var(--verde-tropical);
+      color: white;
+      padding: 0.5rem 1.4rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      display: inline-block;
+      margin-top: 1rem;
+      transition: 0.2s;
+    }
+    .btn-small:hover { background: var(--azul-oceano); transform: translateY(-2px); }
+    
+    /* NUEVA UBICACIÓN - DISEÑO MODERNO SIN ÓVALO */
+    .location-modern {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .location-hero-img {
+      width: 100%;
+      border-radius: 48px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .location-hero-img img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .location-hero-img img:hover { transform: scale(1.02); }
+    .location-info-card {
+      background: var(--azul-oceano);
+      border-radius: 48px;
+      padding: 2.5rem;
+      color: white;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+    .location-text { flex: 2; }
+    .location-text h2 { font-size: 2.4rem; color: var(--arena); margin-bottom: 1rem; }
+    .location-features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin: 1.8rem 0;
+    }
+    .loc-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      background: rgba(255,255,255,0.1);
+      padding: 0.6rem 1rem;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+    }
+    .loc-feature i { font-size: 1.4rem; color: var(--turquesa); }
+    .coord-box { margin-top: 1rem; font-size: 0.9rem; background: rgba(0,0,0,0.2); display: inline-block; padding: 0.4rem 1rem; border-radius: 40px; }
+    
+    /* GALERÍAS CON EFECTO */
+    .casona-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .casona-gallery figure {
+      overflow: hidden;
+      border-radius: 24px;
+      margin: 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .casona-gallery img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      transition: transform 0.4s ease, box-shadow 0.3s;
+      display: block;
+    }
+    .casona-gallery figure:hover img { transform: scale(1.05); }
+    .casona-gallery figcaption { display: none; }
+    
+    /* PLAYA GRID CON NOMBRES AL HOVER */
+    .playas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .playa-card {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+    .playa-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .playa-card:hover img { transform: scale(1.08); }
+    .playa-name {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      color: white;
+      padding: 1rem 0.8rem 0.5rem;
+      font-weight: 600;
+      text-align: center;
+      font-size: 1rem;
+      transition: all 0.2s;
+    }
+    /* LOGÍSTICA */
+    .logistica-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 2rem;
+      background: #d9d0c2;
+      padding: 2rem;
+      border-radius: 30px;
+    }
+    .log-item i { color: var(--azul-oceano); font-size: 2rem; margin-bottom: 0.5rem; display: inline-block; }
+    /* FORMULARIO */
+    .form-contact { background: white; padding: 2rem; border-radius: 30px; max-width: 600px; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 1rem; border: 1px solid #ccc; border-radius: 60px; font-family: inherit;
+    }
+    .map-container { width: 100%; height: 0; padding-bottom: 56.25%; border-radius: 30px; overflow: hidden; position: relative; margin: 2rem 0; }
+    .map-container iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    footer { background: var(--azul-oceano); color: #ddd; padding: 3rem 0; text-align: center; }
+    .wa-float {
+      position: fixed; bottom: 20px; right: 20px; background: #25D366; color: white;
+      width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem; box-shadow: 0 6px 16px rgba(0,0,0,0.3); z-index: 99; transition: 0.2s;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+    /* RESPONSIVE MEJORADO */
+    @media (max-width: 768px) {
+      .container { width: 92%; padding: 1.5rem 0; }
+      .section-title { font-size: 2rem; }
+      .hero { margin-top: 55px; min-height: 85vh; }
+      .hero-content { padding: 1rem; background: rgba(0,0,0,0.45); }
+      .hero-micro span { font-size: 0.7rem; padding: 0.2rem 0.8rem; }
+      .hero-cta .btn { padding: 0.6rem 1.2rem; font-size: 0.9rem; margin-right: 0.5rem; }
+      .location-info-card { flex-direction: column; text-align: center; padding: 1.8rem; }
+      .location-features-grid { grid-template-columns: 1fr 1fr; }
+      .loc-feature { justify-content: center; }
+      .casona-gallery { grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: 0.8rem; }
+      .casona-gallery img { height: 170px; }
+      .playas-grid { grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 0.8rem; }
+      .top-nav .nav-links a { margin-left: 1rem; font-size: 0.8rem; }
+      .logo { font-size: 1.4rem; }
+    }
+    @media (max-width: 480px) {
+      .hero-micro { gap: 0.5rem; justify-content: center; }
+      .hero h1 { font-size: 2.2rem; }
+      .location-features-grid { grid-template-columns: 1fr; }
+      .card-grid { gap: 1.2rem; }
+      .btn { padding: 0.7rem 1.2rem; }
+    }
+    /* expandible */
+    .expand-block { background: #e9e0d5; padding: 1.8rem; border-radius: 30px; margin: 1rem 0; }
+    .expand-toggle { color: var(--azul-oceano); font-weight: 600; cursor: pointer; display: inline-block; margin-top: 0.5rem; }
+    .expand-content { display: none; margin-top: 1rem; padding: 1rem; background: #d8cfc0; border-radius: 16px; }
+    .expand-content.show { display: block; }
+  </style>
+</head>
+<body>
+<nav class="top-nav">
+  <div class="logo" style="font-family: 'Cormorant Garamond'; font-size: 1.8rem;">La Casona</div>
+  <div class="nav-links">
+    <a href="#alojamiento">Alojamiento</a>
+    <a href="#actividades">Actividades</a>
+    <a href="#playas">Playas</a>
+    <a href="#contacto">Reservar</a>
+  </div>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <h1>Un lugar rústico para viajeros con alma aventurera</h1>
+    <p class="sub">Un espacio auténtico y lleno de historia en Playas del Coco. Ideal para mochileros, surfistas y viajeros que prefieren experiencias reales, buena vibra y descanso cerca de la playa</p>
+    <div class="hero-cta">
+      <a href="https://wa.me/50662667997?text=Hola%20-%20quiero%20reservar%20en%20La%20Casona%20para%20[FECHA]%20[N]%20personas" target="_blank" rel="noopener noreferrer" class="btn btn-wa"><i class="fab fa-whatsapp"></i> Reservar ahora</a>
+      <a href="#alojamiento" class="btn btn-outline">Ver opciones</a>
+    </div>
+    <div class="hero-micro">
+      <span><i class="fas fa-wifi"></i> WiFi 300 Mbps</span>
+      <span><i class="fas fa-shield-alt"></i> Seguridad 24/7</span>
+      <span><i class="fas fa-umbrella-beach"></i> 500m de la playa</span>
+      <span><i class="fas fa-bus"></i> Recogida disponible</span>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<div class="container">
+  <div class="expand-block">
+    <h2 class="section-title" style="border-left-color: var(--turquesa);">Bienvenido a La Casona</h2>
+    <p style="font-size: 1.3rem;"><strong>Un espacio diseñado para viajeros que buscan comodidad, seguridad y la mejor ubicación en Playas del Coco</strong></p>
+    <div id="introExpand" class="expand-content">
+      <p>La Casona se encuentra camino a playa Ocotal, a solo 500 metros de la playa. Ofrecemos opciones de camping y hostel con todas las comodidades: internet de alta velocidad, seguridad 24/7 con cámaras, áreas comunes equipadas y un ambiente familiar perfecto para conocer gente de todo el mundo. Desde aquí puedes acceder a las mejores playas de Guanacaste, tours de aventura y la vibrante vida nocturna del Coco</p>
+    </div>
+    <a class="expand-toggle" onclick="toggleExpand('introExpand', this)">Leer más</a>
+  </div>
+</div>
+
+<!-- NUEVA UBICACIÓN PRIVILEGIADA - SIN ÓVALO, DISEÑO MODERNO -->
+<div class="container">
+  <div class="location-modern">
+    <div class="location-hero-img">
+      <img src="https://i.ibb.co/VY46sqVg/chill.webp" alt="Vista aérea de La Casona en Playas del Coco" loading="lazy">
+    </div>
+    <div class="location-info-card">
+      <div class="location-text">
+        <h2>Ubicación Privilegiada</h2>
+        <p style="font-size:1.1rem;">Estamos en el centro de todo: a minutos caminando de la playa, rodeados de restaurantes, supermercados, clínicas y vida nocturna. El punto perfecto para explorar Guanacaste</p>
+        <div class="location-features-grid">
+          <div class="loc-feature"><i class="fas fa-walking"></i> <span>5 min a pie de la playa</span></div>
+          <div class="loc-feature"><i class="fas fa-utensils"></i> <span>Restaurantes variados</span></div>
+          <div class="loc-feature"><i class="fas fa-shopping-cart"></i> <span>Supermercados cerca</span></div>
+          <div class="loc-feature"><i class="fas fa-clinic-medical"></i> <span>Clínicas disponibles</span></div>
+          <div class="loc-feature"><i class="fas fa-cocktail"></i> <span>Vida nocturna</span></div>
+          <div class="loc-feature"><i class="fas fa-map-marked-alt"></i> <span>Base para tours</span></div>
+        </div>
+        <div class="coord-box"><i class="fas fa-map-pin"></i> Playas del Coco, Guanacaste, Costa Rica · 10.546368, -85.706710</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ALOJAMIENTO -->
+<div class="container" id="alojamiento">
+  <h2 class="section-title">Elige tu experiencia</h2>
+  <div class="card-grid">
+    <!-- Camping -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('https://i.ibb.co/B2ZqL2sV/camping.webp');"></div>
+      <div class="card-content">
+        <h3>Camping</h3>
+        <div class="card-tagline">Conecta con la naturaleza</div>
+        <ul class="card-bullets">
+          <li><i class="fas fa-campground"></i> Espacio seguro y sombreado</li>
+          <li><i class="fas fa-plug"></i> Electricidad disponible</li>
+          <li><i class="fas fa-shower"></i> Baños y duchas compartidas</li>
+          <li><i class="fas fa-utensils"></i> Cocina equipada</li>
+          <li><i class="fas fa-wifi"></i> WiFi incluido</li>
+        </ul>
+        <a href="https://wa.me/50662667997?text=Hola%20-%20quiero%20reservar%20Camping%20en%20La%20Casona" target="_blank" class="btn-small"><i class="fab fa-whatsapp"></i> Reservar</a>
+      </div>
+    </div>
+    <!-- Habitación Privada -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('https://i.ibb.co/C5hTYcgj/La-Casona-20.webp');"></div>
+      <div class="card-content">
+        <h3>Habitación Privada</h3>
+        <div class="card-tagline">Comodidad y privacidad para parejas o amigos</div>
+        <ul class="card-bullets">
+          <li><i class="fas fa-wind"></i> Ventilador</li>
+          <li><i class="fas fa-shower"></i> Baños y duchas compartidas</li>
+          <li><i class="fas fa-utensils"></i> Cocina equipada</li>
+          <li><i class="fas fa-wifi"></i> WiFi incluido</li>
+        </ul>
+        <a href="https://wa.me/50662667997?text=Hola%20-%20quiero%20reservar%20Habitaci%C3%B3n%20Privada%20en%20La%20Casona" target="_blank" class="btn-small"><i class="fab fa-whatsapp"></i> Reservar</a>
+      </div>
+    </div>
+    <!-- Hamacas -->
+    <div class="card">
+      <div class="card-img" style="background-image: url('https://i.ibb.co/20DTVNrw/hamacas.webp');"></div>
+      <div class="card-content">
+        <h3>Hamacas</h3>
+        <div class="card-tagline">La experiencia hostelera clásica, económica y social</div>
+        <ul class="card-bullets">
+          <li><i class="fas fa-bed"></i> Hamaca en terraza</li>
+          <li><i class="fas fa-shower"></i> Baños y duchas compartidas</li>
+          <li><i class="fas fa-utensils"></i> Cocina equipada</li>
+          <li><i class="fas fa-wifi"></i> WiFi incluido</li>
+        </ul>
+        <a href="https://wa.me/50662667997?text=Hola%20-%20quiero%20reservar%20Hamaca%20en%20La%20Casona" target="_blank" class="btn-small"><i class="fab fa-whatsapp"></i> Reservar</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMODIDADES -->
+<div class="container">
+  <h2 class="section-title">Todas las comodidades</h2>
+  <div class="logistica-grid">
+    <div class="log-item"><i class="fas fa-video"></i> <strong>Seguridad 24/7</strong><br>Cámaras de vigilancia todo el día</div>
+    <div class="log-item"><i class="fas fa-wifi"></i> <strong>Internet 300 Mbps</strong><br>Fibra óptica de alta velocidad</div>
+    <div class="log-item"><i class="fas fa-tint"></i> <strong>Agua y Electricidad</strong><br>Servicio continuo las 24 horas</div>
+    <div class="log-item"><i class="fas fa-shower"></i> <strong>Baños y Duchas</strong><br>Limpieza constante, ducha interna y exterior</div>
+    <div class="log-item"><i class="fas fa-utensils"></i> <strong>Cocina Equipada</strong><br>Refrigeradora, cocina, utensilios</div>
+    <div class="log-item"><i class="fas fa-couch"></i> <strong>Áreas Comunes</strong><br>Espacios para relajarse y socializar</div>
+    <div class="log-item"><i class="fas fa-soap"></i> <strong>Lavandería</strong><br>Servicio de lavado de ropa</div>
+    <div class="log-item"><i class="fas fa-gamepad"></i> <strong>Juegos y Actividades</strong><br>Juegos de mesa y lectura</div>
+  </div>
+</div>
+
+<!-- ACTIVIDADES CON IMÁGENES ACTUALIZADAS -->
+<div class="container" id="actividades">
+  <h2 class="section-title">Actividades y paraísos cercanos</h2>
+  <div class="card-grid">
+    <div class="card"><div class="card-img" style="background-image: url('https://i.ibb.co/39MQHhk3/catamaran.webp');"></div><div class="card-content"><h3>Catamarán al Atardecer</h3><div class="card-tagline">Navegación con snorkel desde Playas del Coco</div><ul class="card-bullets"><li><i class="fas fa-ship"></i> Salida desde el Coco</li><li><i class="fas fa-water"></i> Snorkel incluido</li><li><i class="fas fa-sun"></i> Atardecer inolvidable</li></ul><a href="https://wa.me/50662667997?text=Hola%20-%20quiero%20info%20sobre%20Catamar%C3%A1n" class="btn-small"><i class="fab fa-whatsapp"></i> Consultar</a></div></div>
+    <div class="card"><div class="card-img" style="background-image: url('https://i.ibb.co/p6stGXV2/buseo.webp');"></div><div class="card-content"><h3>Buceo</h3><div class="card-tagline">Explora Punta Gorda y Playa Ocotal</div><ul class="card-bullets"><li><i class="fas fa-fish"></i> Rayas, tortugas, tiburones</li><li><i class="fas fa-certificate"></i> Todos los niveles</li><li><i class="fas fa-camera"></i> Fotos submarinas</li></ul><a href="https://wa.me/50662667997?text=Hola%20-%20quiero%20info%20sobre%20Buceo" class="btn-small"><i class="fab fa-whatsapp"></i> Consultar</a></div></div>
+    <div class="card"><div class="card-img" style="background-image: url('https://i.ibb.co/fVJMty73/pesca.webp');"></div><div class="card-content"><h3>Pesca Deportiva</h3><div class="card-tagline">Salidas desde la bahía del Coco</div><ul class="card-bullets"><li><i class="fas fa-fish"></i> Equipo disponible</li><li><i class="fas fa-boat"></i> Embarcaciones certificadas</li><li><i class="fas fa-trophy"></i> Especies variadas</li></ul><a href="https://wa.me/50662667997?text=Hola%20-%20quiero%20info%20sobre%20Pesca" class="btn-small"><i class="fab fa-whatsapp"></i> Consultar</a></div></div>
+    <div class="card"><div class="card-img" style="background-image: url('https://i.ibb.co/sdfTGM3s/acuaticos.webp');"></div><div class="card-content"><h3>Deportes Acuáticos</h3><div class="card-tagline">Jet ski, kayak, paddle board en la playa</div><ul class="card-bullets"><li><i class="fas fa-water"></i> Alquiler por horas</li><li><i class="fas fa-life-ring"></i> Equipo de seguridad</li><li><i class="fas fa-sun"></i> Diversión garantizada</li></ul><a href="https://wa.me/50662667997?text=Hola%20-%20quiero%20info%20sobre%20Deportes%20Acu%C3%A1ticos" class="btn-small"><i class="fab fa-whatsapp"></i> Consultar</a></div></div>
+    <div class="card"><div class="card-img" style="background-image: url('https://i.ibb.co/JWfBKDZj/cuadra.webp');"></div><div class="card-content"><h3>ATV / Cuadraciclos</h3><div class="card-tagline">Recorre caminos costeros y montañas</div><ul class="card-bullets"><li><i class="fas fa-motorcycle"></i> Rutas guiadas</li><li><i class="fas fa-helmet-safety"></i> Cascos incluidos</li><li><i class="fas fa-mountain"></i> Vistas panorámicas</li></ul><a href="https://wa.me/50662667997?text=Hola%20-%20quiero%20info%20sobre%20ATV" class="btn-small"><i class="fab fa-whatsapp"></i> Consultar</a></div></div>
+    <div class="card"><div class="card-img" style="background-image: url('https://i.ibb.co/7ddLsKKj/caballo.webp');"></div><div class="card-content"><h3>Cabalgatas</h3><div class="card-tagline">Paseos a caballo por playa y montaña</div><ul class="card-bullets"><li><i class="fas fa-horse"></i> Caballos dóciles</li><li><i class="fas fa-sun"></i> Atardecer en la playa</li><li><i class="fas fa-hiking"></i> Rutas para todos</li></ul><a href="https://wa.me/50662667997?text=Hola%20-%20quiero%20info%20sobre%20Cabalgatas" class="btn-small"><i class="fab fa-whatsapp"></i> Consultar</a></div></div>
+    <div class="card"><div class="card-img" style="background-image: url('https://i.ibb.co/TM8rNVhz/cimadelcielo.webp');"></div><div class="card-content"><h3>Mirador La Cima del Cielo</h3><div class="card-tagline">Vistas increíbles del Golfo de Papagayo</div><ul class="card-bullets"><li><i class="fas fa-binoculars"></i> Panorámica 360°</li><li><i class="fas fa-camera"></i> Fotos espectaculares</li><li><i class="fas fa-hiking"></i> Sendero accesible</li></ul><a href="https://wa.me/50662667997?text=Hola%20-%20quiero%20info%20sobre%20Mirador" class="btn-small"><i class="fab fa-whatsapp"></i> Consultar</a></div></div>
+  </div>
+</div>
+
+<!-- PLAYAS CERCANAS con nombre al hover / tap -->
+<div class="container" id="playas">
+  <h2 class="section-title">Playas cercanas</h2>
+  <p style="font-size: 1.2rem; margin-bottom: 1rem;">Desde 5 minutos caminando hasta 25 minutos en automóvil</p>
+  <div class="playas-grid">
+    <div class="playa-card"><img src="https://i.ibb.co/Z17vmy39/playa-panama.webp" alt="Playa Panamá" loading="lazy"><div class="playa-name">Playa Panamá</div></div>
+    <div class="playa-card"><img src="https://i.ibb.co/kgBNkPq4/Playa-Pez-Vela.webp" alt="Playa Pez Vela" loading="lazy"><div class="playa-name">Playa Pez Vela</div></div>
+    <div class="playa-card"><img src="https://i.ibb.co/BHkYX2hk/tinoco.webp" alt="Playa Tinoco" loading="lazy"><div class="playa-name">Playa Tinoco</div></div>
+    <div class="playa-card"><img src="https://i.ibb.co/Z1fcWZ9k/calzondepobre.webp" alt="Playa Calzón de Pobre" loading="lazy"><div class="playa-name">Calzón de Pobre</div></div>
+    <div class="playa-card"><img src="https://i.ibb.co/rRMbHX4y/elcoco.jpg" alt="Playas del Coco" loading="lazy"><div class="playa-name">Playas del Coco</div></div>
+    <div class="playa-card"><img src="https://i.ibb.co/dJV90T2v/lapenca.webp" alt="Playa La Penca" loading="lazy"><div class="playa-name">Playa La Penca</div></div>
+    <div class="playa-card"><img src="https://i.ibb.co/zhJsTDk5/mirador.webp" alt="Mirador hacia el Coco" loading="lazy"><div class="playa-name">Mirador del Coco</div></div>
+    <div class="playa-card"><img src="https://i.ibb.co/qY7PCCd5/ocotal.webp" alt="Playa Ocotal" loading="lazy"><div class="playa-name">Playa Ocotal</div></div>
+    <div class="playa-card"><img src="https://i.ibb.co/nMc0Jnm9/playa-hermosa.webp" alt="Playa Hermosa" loading="lazy"><div class="playa-name">Playa Hermosa</div></div>
+  </div>
+</div>
+
+<!-- GALERÍA LA CASONA con todas las imágenes requeridas (excluidas las eliminadas) -->
+<div class="container">
+  <h2 class="section-title">Conoce La Casona</h2>
+  <div class="casona-gallery">
+    <!-- Todas las imágenes listadas en el requerimiento menos las eliminadas -->
+    <figure><img src="https://i.ibb.co/cSFS3z7Z/La-Casona-1.webp" loading="lazy" alt="La Casona vista principal"></figure>
+    <figure><img src="https://i.ibb.co/pByWvMCC/lavanderia.webp" loading="lazy" alt="Áreas comunes"></figure>
+    <figure><img src="https://i.ibb.co/WWmqjbdX/La-Casona-3.webp" loading="lazy" alt="Instalaciones"></figure>
+    <figure><img src="https://i.ibb.co/W4pKtC42/La-Casona-4.webp" loading="lazy" alt="Espacios de descanso"></figure>
+    <figure><img src="https://i.ibb.co/Rk0DgfcD/La-Casona-5.webp" loading="lazy" alt="Cocina compartida"></figure>
+    <figure><img src="https://i.ibb.co/kgJZmdHY/La-Casona-6.webp" loading="lazy" alt="Ambiente social"></figure>
+    <figure><img src="https://i.ibb.co/j9N2ZVND/La-Casona-8.webp" loading="lazy" alt="Vista nocturna"></figure>
+    <figure><img src="https://i.ibb.co/4wTwZhQ8/La-Casona-10.webp" loading="lazy" alt="Zona de descanso"></figure>
+    <figure><img src="https://i.ibb.co/pBgyFL7B/La-Casona-11.webp" loading="lazy" alt="Habitaciones"></figure>
+    <figure><img src="https://i.ibb.co/jPnD0YRH/La-Casona-12.webp" loading="lazy" alt="Baños"></figure>
+    <figure><img src="https://i.ibb.co/dJxHMJtP/La-Casona-13.webp" loading="lazy" alt="Jardín"></figure>
+    <figure><img src="https://i.ibb.co/zVbwLfzh/La-Casona-14.webp" loading="lazy" alt="Terraza"></figure>
+    <figure><img src="https://i.ibb.co/CZ9XcVh/La-Casona-15.webp" loading="lazy" alt="Recepción"></figure>
+    <figure><img src="https://i.ibb.co/3mbBdjtZ/La-Casona-16.webp" loading="lazy" alt="Comedor"></figure>
+    <figure><img src="https://i.ibb.co/cSKccRZt/La-Casona-17.webp" loading="lazy" alt="Área de juegos"></figure>
+    <figure><img src="https://i.ibb.co/Ps5Scp0r/La-Casona-19.webp" loading="lazy" alt="Entrada"></figure>
+    <figure><img src="https://i.ibb.co/C5hTYcgj/La-Casona-20.webp" loading="lazy" alt="Vista aérea"></figure>
+    <figure><img src="https://i.ibb.co/bD4PKHZ/camping2.webp" loading="lazy" alt="Camping extra"></figure>
+  </div>
+</div>
+
+<!-- MAPA + FORMULARIO -->
+<div class="container" id="contacto">
+  <h2 class="section-title">Reserva tu estadía</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
+    <div class="form-contact">
+      <form id="reservaForm">
+        <div class="form-group"><input type="text" placeholder="Nombre completo" required></div>
+        <div class="form-group"><input type="email" placeholder="Correo electrónico" required></div>
+        <div class="form-group"><input type="tel" placeholder="Teléfono / WhatsApp" required></div>
+        <div class="form-group"><select required><option>Seleccioná tipo de alojamiento</option><option>Camping</option><option>Habitación Privada</option><option>Hamaca</option></select></div>
+        <div class="form-group"><input type="date" placeholder="Fecha de llegada" required></div>
+        <div class="form-group"><input type="number" placeholder="N° de personas" min="1" max="10"></div>
+        <div class="form-group"><textarea rows="2" placeholder="Mensaje adicional (opcional)"></textarea></div>
+        <button type="submit" class="btn btn-wa" style="width:100%;"><i class="fab fa-whatsapp"></i> Enviar solicitud</button>
+      </form>
+    </div>
+    <div style="flex:1; background: var(--coral); padding: 2rem; border-radius: 40px; color: white;">
+      <h3 style="font-size: 2rem;">¿Hablamos directo?</h3>
+      <p style="font-size:1.2rem; margin: 1rem 0;"><i class="fab fa-whatsapp"></i> +506 6266 7997</p>
+      <p style="font-size:1.2rem;"><i class="fas fa-envelope"></i> lacasona@abundia.io</p>
+      <a href="https://wa.me/50662667997?text=Hola%20-%20quiero%20m%C3%A1s%20informaci%C3%B3n" target="_blank" class="btn" style="background: white; color: var(--coral); margin-top: 1rem;">Enviar WhatsApp ahora</a>
+    </div>
+  </div>
+  <div class="map-container"><iframe title="Mapa La Casona" src="https://www.google.com/maps?q=10.546368549129253,-85.7067100354419&z=15&output=embed" allowfullscreen loading="lazy"></iframe></div>
+</div>
+
+<footer>
+  <p style="font-family: 'Cormorant Garamond'; font-size: 2rem;">La Casona</p>
+  <p>Camping & Hostel en Playas del Coco · Guanacaste · Costa Rica</p>
+  <p><i class="fab fa-whatsapp"></i> +506 6266 7997 | <i class="fas fa-envelope"></i> lacasona@abundia.io</p>
+  <p style="margin-top: 1rem;">© 2026 La Casona. Un lugar rústico para viajeros con alma aventurera</p>
+</footer>
+<a href="https://wa.me/50662667997" class="wa-float" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+  function toggleExpand(id, el) {
+    const content = document.getElementById(id);
+    content.classList.toggle('show');
+    el.innerText = content.classList.contains('show') ? 'Leer menos' : 'Leer más';
+  }
+  document.getElementById('reservaForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert('¡Gracias! Te contactaremos por WhatsApp o correo en breve.');
+    this.reset();
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if(target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Hostel",
+  "name": "La Casona - Camping & Hostel",
+  "description": "Camping y hostel en Playas del Coco, Guanacaste. A 500m de la playa con todas las comodidades.",
+  "address": { "@type": "PostalAddress", "addressLocality": "Playas del Coco", "addressRegion": "Guanacaste", "addressCountry": "CR" },
+  "telephone": "+50662667997", "email": "lacasona@abundia.io",
+  "geo": { "@type": "GeoCoordinates", "latitude": "10.546368549129253", "longitude": "-85.7067100354419" },
+  "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "WiFi 300 Mbps", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Seguridad 24/7", "value": true}
+  ]
+}
+</script>
+</body>
+</html>
